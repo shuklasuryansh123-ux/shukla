@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Admin Panel - Shukla & Shukla Associates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+  <style>
+    body {
+      background: #f5f5f4;
+      padding: 2rem;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1, h2, h3 {
+      color: #1d1e22;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    h2 {
+      font-size: 2rem;
+      margin: 2rem 0 1rem 0;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.5rem 0 1rem 0;
+    }
+    
+    .section {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e5e5e4;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1d1e22;
+    }
+    
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #e5e5e4;
+      border-radius: 8px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .photo-upload {
+      margin-top: 1rem;
+    }
+    
+    button {
+      background: #1d1e22;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      margin-right: 1rem;
+      font-size: 1rem;
+    }
+    
+    button:hover {
+      background: #000;
+    }
+    
+    .preview {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #fafaf9;
+      border-radius: 8px;
+    }
+    
+    .notification {
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+      display: none;
+    }
+    
+    .notification.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .notification.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .instructions {
+      background: #e9ecef;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .toggle-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    .toggle-btn:hover {
+      background: #218838;
+    }
+    
+    .toggle-btn.disabled {
+      background: #dc3545;
+    }
+    
+    .toggle-btn.disabled:hover {
+      background: #c82333;
+    }
+    
+    .status {
+      font-weight: 600;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+    
+    .status.enabled {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .status.disabled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    
+    #ipAddressDisplay {
+      font-weight: 600;
+      padding: 0.5rem;
+      background: #f8f9fa;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      min-height: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <h1>Admin Panel</h1>
+    <p>Update content for Shukla & Shukla Associates website</p>
+    
+    <!-- Login Form -->
+    <div id="loginForm" style="display: none;">
+      <h2>Login</h2>
+      <div class="form-group">
+        <label for="username">Email:</label>
+        <input type="text" id="username" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+      <button onclick="login()">Login</button>
+      <button onclick="showForgotPasswordForm()" style="background: #6c757d;">Forgot Password</button>
+    </div>
+    
+    <!-- Forgot Password Form -->
+    <div id="forgotPasswordForm" style="display: none;">
+      <h2>Forgot Password</h2>
+      <div class="form-group">
+        <label for="forgotEmail">Email:</label>
+        <input type="text" id="forgotEmail" placeholder="Enter your email">
+      </div>
+      <button onclick="sendResetLink()">Send Reset Link</button>
+      <button onclick="showLoginForm()" style="background: #6c757d;">Back to Login</button>
+    </div>
+    
+    <!-- Main Admin Content (hidden by default) -->
+    <div id="adminContent" style="display: none;">
+      <div class="instructions">
+        <h3>Instructions:</h3>
+        <p>1. Update the content in the fields below</p>
+        <p>2. Click "Save All Content" button to save changes</p>
+        <p>3. Refresh the main website to see changes</p>
+        <p>4. For photo uploads, select an image file and click "Save All Content"</p>
+      </div>
+      
+      <div id="notification" class="notification"></div>
+      
+      <div class="section">
+        <h2>About the Firm</h2>
+        <div class="form-group">
+          <label for="aboutContent">Content (separate paragraphs with empty line)</label>
+          <textarea id="aboutContent" placeholder="Enter content for the About section...">Shukla & Shukla Associates is an award-winning law practice pursuing clarity and justice across business, real estate, criminal, civil, and family matters.
+ 
+Our cross-disciplinary team works at the intersection of law and strategy, treating every case as unique—meticulous in research, elegant in argument, and client-focused in execution.</textarea>
+        </div>
+        <div class="form-group">
+          <label for="aboutList1">List Item 1</label>
+          <input type="text" id="aboutList1" value="Decades of courtroom success & legislative experience">
+        </div>
+        <div class="form-group">
+          <label for="aboutList2">List Item 2</label>
+          <input type="text" id="aboutList2" value="Uncompromising confidentiality & personalized advocacy">
+        </div>
+        <div class="form-group">
+          <label for="aboutList3">List Item 3</label>
+          <input type="text" id="aboutList3" value="Clients across India, from start-ups to families">
+        </div>
+        <div class="form-group photo-upload">
+          <label for="aboutLogo">Logo Photo</label>
+          <input type="file" id="aboutLogo" accept="image/*">
+          <p>Current: <span id="currentLogo">logo-placeholder.jpg</span></p>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2>Founders</h2>
+        <h3>Advocate Suryansh Shukla</h3>
+        <div class="form-group">
+          <label for="suryanshBio">Biography</label>
+          <textarea id="suryanshBio" placeholder="Enter biography for Advocate Suryansh Shukla...">With over 15 years of experience in corporate law, civil litigation, and criminal defense, Advocate Suryansh Shukla has established himself as one of Indore's most respected legal minds. He specializes in complex commercial disputes and has successfully represented clients in high-stakes cases across multiple jurisdictions.</textarea>
+        </div>
+        <div class="form-group photo-upload">
+          <label for="suryanshPhoto">Photo</label>
+          <input type="file" id="suryanshPhoto" accept="image/*">
+          <p>Current: <span id="currentSuryanshPhoto">suryansh-shukla.jpg</span></p>
+        </div>
+        
+        <h3>Advocate Divyansh Shukla</h3>
+        <div class="form-group">
+          <label for="divyanshBio">Biography</label>
+          <textarea id="divyanshBio" placeholder="Enter biography for Advocate Divyansh Shukla...">Advocate Divyansh Shukla brings expertise in family law, real estate disputes, and labor & employment matters. His client-focused approach and deep understanding of legal complexities have earned him recognition among both peers and clients.</textarea>
+        </div>
+        <div class="form-group photo-upload">
+          <label for="divyanshPhoto">Photo</label>
+          <input type="file" id="divyanshPhoto" accept="image/*">
+          <p>Current: <span id="currentDivyanshPhoto">divyansh-shukla.jpg</span></p>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2>Hosting Options</h2>
+        <div class="form-group">
+          <label>Local Network Hosting (Home WiFi)</label>
+          <div class="toggle-container">
+            <button id="localHostingToggle" class="toggle-btn" onclick="toggleHosting('local')">Enable</button>
+            <span id="localHostingStatus" class="status">Disabled</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Public Internet Hosting</label>
+          <div class="toggle-container">
+            <button id="publicHostingToggle" class="toggle-btn" onclick="toggleHosting('public')">Enable</button>
+            <span id="publicHostingStatus" class="status">Disabled</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Local IP Address</label>
+          <div id="ipAddressDisplay">Detecting...</div>
+          <button onclick="getLocalIPAddress()">Refresh IP Address</button>
+        </div>
+        <div class="instructions">
+          <h3>Hosting Instructions:</h3>
+          <p><strong>For Local Network Hosting:</strong></p>
+          <ol>
+            <li>Enable Local Hosting using the toggle above</li>
+            <li>Make sure your device is connected to your home WiFi</li>
+            <li>Other devices on the same network can access your website at: http://[YOUR_IP]:8080</li>
+            <li>Note: You'll need to set up port forwarding on your router for external access</li>
+          </ol>
+          <p><strong>For Public Internet Hosting:</strong></p>
+          <ol>
+            <li>Enable Public Hosting using the toggle above</li>
+            <li>This feature requires a hosting service (not implemented in this demo)</li>
+            <li>In a real implementation, you would need to deploy to a hosting provider</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2>Blog Management</h2>
+        <div class="form-group">
+          <label for="blogTitle">Blog Title</label>
+          <input type="text" id="blogTitle" placeholder="Enter blog title">
+        </div>
+        <div class="form-group">
+          <label for="blogContent">Blog Content</label>
+          <textarea id="blogContent" placeholder="Enter blog content"></textarea>
+        </div>
+        <div class="form-group photo-upload">
+          <label for="blogPhoto">Blog Photo (optional)</label>
+          <input type="file" id="blogPhoto" accept="image/*">
+        </div>
+        <button onclick="addBlogPost()">Add Blog Post</button>
+        <div id="blogList" class="preview" style="margin-top: 2rem;">
+          <h3>Existing Blog Posts</h3>
+          <p>No blog posts yet. Add your first blog post above.</p>
+        </div>
+      </div>
+      
+      <div class="section">
+        <button onclick="saveAllContent()">Save All Content</button>
+      </div>
+      
+      <div class="section">
+        <h2>Contact Form Messages</h2>
+        <div id="contactMessagesList" class="preview">
+          <p>Loading messages...</p>
+        </div>
+        <button onclick="loadContactMessages()">Refresh Messages</button>
+        <button onclick="downloadMessagesAsWord()" style="background: #28a745;">Download as Word File</button>
+      </div>
+      
+      <div class="preview">
+        <h2>Preview</h2>
+        <p>Changes will be reflected on the main website after saving and refreshing the page.</p>
+        <button onclick="window.location.href='index.html'">View Main Website</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    function loadContentFromBackend() {
+      fetch('/api/content')
+        .then(response => response.json())
+        .then(data => {
+          // Load About section data
+          if (data.aboutContent) document.getElementById('aboutContent').value = data.aboutContent;
+          
+          if (data.aboutList1) document.getElementById('aboutList1').value = data.aboutList1;
+          if (data.aboutList2) document.getElementById('aboutList2').value = data.aboutList2;
+          if (data.aboutList3) document.getElementById('aboutList3').value = data.aboutList3;
+          
+          // Load Founders section data
+          if (data.suryanshBio) document.getElementById('suryanshBio').value = data.suryanshBio;
+          if (data.divyanshBio) document.getElementById('divyanshBio').value = data.divyanshBio;
+          
+          // Load blog posts
+          loadBlogPosts();
+        })
+        .catch(err => {
+          console.error('Error loading content from backend:', err);
+          showNotification('Error loading content from backend', 'error');
+        });
+    }
+    
+    function showNotification(message, type) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.className = 'notification ' + type;
+      notification.style.display = 'block';
+      
+      // Hide notification after 3 seconds
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+    
+    function saveAllContent() {
+      // Prepare data to send to backend
+      const data = {
+        // About section data
+        aboutContent: document.getElementById('aboutContent').value,
+        aboutList1: document.getElementById('aboutList1').value,
+        aboutList2: document.getElementById('aboutList2').value,
+        aboutList3: document.getElementById('aboutList3').value,
+        
+        // Founders section data
+        suryanshBio: document.getElementById('suryanshBio').value,
+        divyanshBio: document.getElementById('divyanshBio').value
+      };
+      
+      // Handle photo uploads
+      const handlePhotoUpload = (fileInputId, dataKey) => {
+        return new Promise((resolve) => {
+          const fileInput = document.getElementById(fileInputId);
+          if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+              data[dataKey] = e.target.result;
+              resolve();
+            };
+            
+            reader.readAsDataURL(file);
+          } else {
+            resolve();
+          }
+        });
+      };
+      
+      // Handle all photo uploads
+      Promise.all([
+        handlePhotoUpload('aboutLogo', 'aboutLogo'),
+        handlePhotoUpload('suryanshPhoto', 'suryanshPhoto'),
+        handlePhotoUpload('divyanshPhoto', 'divyanshPhoto')
+      ]).then(() => {
+        saveContentToBackend(data);
+      });
+    }
+    
+    function saveContentToBackend(data) {
+      // Get credentials from localStorage or prompt user
+      let credentials = localStorage.getItem('adminCredentials');
+      if (!credentials) {
+        const username = prompt('Enter admin username:');
+        const password = prompt('Enter admin password:');
+        if (username && password) {
+          credentials = btoa(username + ':' + password);
+          localStorage.setItem('adminCredentials', credentials);
+        } else {
+          showNotification('Authentication cancelled', 'error');
+          return;
+        }
+      }
+      
+      fetch('/api/content', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Basic ' + credentials
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          showNotification('Content saved successfully!', 'success');
+        } else if (result.message === 'Authentication required' || result.message === 'Invalid credentials') {
+          // Clear stored credentials and prompt user again
+          localStorage.removeItem('adminCredentials');
+          showNotification('Authentication failed. Please try again.', 'error');
+        } else {
+          showNotification('Error saving content: ' + result.message, 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error saving content:', err);
+        showNotification('Error saving content', 'error');
+      });
+    }
+    
+    function addBlogPost() {
+      const title = document.getElementById('blogTitle').value;
+      const content = document.getElementById('blogContent').value;
+      const photoInput = document.getElementById('blogPhoto');
+      
+      if (!title || !content) {
+        showNotification('Please enter both title and content for the blog post', 'error');
+        return;
+      }
+      
+      // Prepare blog post data
+      const blogPost = {
+        title: title,
+        content: content,
+        date: new Date().toISOString()
+      };
+      
+      // Handle photo upload if provided
+      if (photoInput.files.length > 0) {
+        const file = photoInput.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          blogPost.photo = e.target.result;
+          saveBlogPostToBackend(blogPost);
+        };
+        
+        reader.readAsDataURL(file);
+      } else {
+        saveBlogPostToBackend(blogPost);
+      }
+    }
+    
+    function saveBlogPostToBackend(blogPost) {
+      // Get credentials from localStorage
+      let credentials = localStorage.getItem('adminCredentials');
+      if (!credentials) {
+        showNotification('Authentication required. Please login.', 'error');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('adminContent').style.display = 'none';
+        return;
+      }
+      
+      fetch('/api/blog-posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Basic ' + credentials
+        },
+        body: JSON.stringify(blogPost)
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          document.getElementById('blogTitle').value = '';
+          document.getElementById('blogContent').value = '';
+          document.getElementById('blogPhoto').value = '';
+          showNotification('Blog post added successfully!', 'success');
+          loadBlogPosts();
+        } else if (result.message === 'Authentication required' || result.message === 'Invalid credentials') {
+          // Clear stored credentials and show login form
+          localStorage.removeItem('adminCredentials');
+          showNotification('Authentication failed. Please login again.', 'error');
+          document.getElementById('loginForm').style.display = 'block';
+          document.getElementById('adminContent').style.display = 'none';
+        } else {
+          showNotification('Error adding blog post: ' + result.message, 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error adding blog post:', err);
+        showNotification('Error adding blog post', 'error');
+      });
+    }
+    
+    function loadBlogPosts() {
+      fetch('/api/blog-posts')
+        .then(response => response.json())
+        .then(blogPosts => {
+          const blogList = document.getElementById('blogList');
+          if (blogList) {
+            // Clear existing content
+            blogList.innerHTML = '<h3>Existing Blog Posts</h3>';
+            
+            if (blogPosts.length > 0) {
+              // Add blog posts to container
+              blogPosts.forEach(post => {
+                const postDiv = document.createElement('div');
+                postDiv.className = 'blog-post-item';
+                postDiv.innerHTML = `
+                  <h4>${post.title}</h4>
+                  <p>${post.content.substring(0, 100)}...</p>
+                  <p><small>Posted on: ${new Date(post.date).toLocaleDateString()}</small></p>
+                  <button onclick="deleteBlogPost(${post.id})" style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem;">Delete</button>
+                `;
+                blogList.appendChild(postDiv);
+              });
+            } else {
+              // Show a message if no blog posts exist
+              blogList.innerHTML += '<p>No blog posts available yet.</p>';
+            }
+          }
+        })
+        .catch(err => {
+          console.error('Error loading blog posts:', err);
+          showNotification('Error loading blog posts', 'error');
+        });
+    }
+    
+    function deleteBlogPost(id) {
+      // Get credentials from localStorage
+      let credentials = localStorage.getItem('adminCredentials');
+      if (!credentials) {
+        showNotification('Authentication required. Please login.', 'error');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('adminContent').style.display = 'none';
+        return;
+      }
+      
+      fetch(`/api/blog-posts/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': 'Basic ' + credentials
+        }
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          showNotification('Blog post deleted successfully!', 'success');
+          loadBlogPosts();
+        } else if (result.message === 'Authentication required' || result.message === 'Invalid credentials') {
+          // Clear stored credentials and show login form
+          localStorage.removeItem('adminCredentials');
+          showNotification('Authentication failed. Please login again.', 'error');
+          document.getElementById('loginForm').style.display = 'block';
+          document.getElementById('adminContent').style.display = 'none';
+        } else {
+          showNotification('Error deleting blog post: ' + result.message, 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error deleting blog post:', err);
+        showNotification('Error deleting blog post', 'error');
+      });
+    }
+    
+    // Login function
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      // Encode credentials
+      const credentials = btoa(username + ':' + password);
+      
+      // Test credentials
+      fetch('/api/content', {
+        method: 'GET',
+        headers: {
+          'Authorization': 'Basic ' + credentials
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        // If we get here, credentials are valid
+        localStorage.setItem('adminCredentials', credentials);
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('adminContent').style.display = 'block';
+        loadContentFromBackend();
+      })
+      .catch(err => {
+        console.error('Login error:', err);
+        showNotification('Invalid credentials', 'error');
+      });
+    }
+    
+    // Show forgot password form
+    function showForgotPasswordForm() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('forgotPasswordForm').style.display = 'block';
+    }
+    
+    // Show login form
+    function showLoginForm() {
+      document.getElementById('forgotPasswordForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+    
+    // Send reset link
+    function sendResetLink() {
+      const email = document.getElementById('forgotEmail').value;
+      
+      fetch('/api/forgot-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email: email })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showNotification(data.message, 'success');
+        } else {
+          showNotification(data.message, 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Forgot password error:', err);
+        showNotification('Error sending reset link', 'error');
+      });
+    }
+    
+    // Get local IP address
+    function getLocalIPAddress() {
+      // This is a simplified approach to get the local IP address
+      // In a real application, you might want to use a more robust method
+      const ipDisplay = document.getElementById('ipAddressDisplay');
+      
+      // Create a temporary RTCPeerConnection to get the local IP
+      const pc = new RTCPeerConnection({
+        iceServers: []
+      });
+      
+      pc.createDataChannel('');
+      pc.createOffer()
+        .then(offer => pc.setLocalDescription(offer))
+        .catch(err => {
+          console.error('Error creating offer:', err);
+          ipDisplay.textContent = 'Unable to detect IP address';
+        });
+      
+      pc.onicecandidate = function(event) {
+        if (!event || !event.candidate) return;
+        
+        const candidate = event.candidate;
+        if (candidate.type === 'host') {
+          const ip = candidate.candidate.split(' ')[4];
+          if (ip && ip !== '127.0.0.1' && !ip.startsWith('::1')) {
+            ipDisplay.textContent = ip;
+            pc.close();
+            return;
+          }
+        }
+      };
+      
+      // Set a timeout to close the connection if we don't get an IP
+      setTimeout(() => {
+        pc.close();
+        if (ipDisplay.textContent === 'Detecting...') {
+          ipDisplay.textContent = 'Unable to detect IP address';
+        }
+      }, 5000);
+    }
+    
+    // Delete contact message function
+    function deleteContactMessage(messageId) {
+      // Get credentials from localStorage
+      let credentials = localStorage.getItem('adminCredentials');
+      if (!credentials) {
+        showNotification('Authentication required. Please login.', 'error');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('adminContent').style.display = 'none';
+        return;
+      }
+      
+      // Confirm deletion
+      if (!confirm('Are you sure you want to delete this message?')) {
+        return;
+      }
+      
+      fetch('/api/contact-messages/' + messageId, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': 'Basic ' + credentials
+        }
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          showNotification('Message deleted successfully!', 'success');
+          loadContactMessages(); // Refresh the messages list
+        } else if (result.message === 'Authentication required' || result.message === 'Invalid credentials') {
+          // Clear stored credentials and show login form
+          localStorage.removeItem('adminCredentials');
+          showNotification('Authentication failed. Please login again.', 'error');
+          document.getElementById('loginForm').style.display = 'block';
+          document.getElementById('adminContent').style.display = 'none';
+        } else {
+          showNotification('Error deleting message: ' + result.message, 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error deleting message:', err);
+        showNotification('Error deleting message', 'error');
+      });
+    }
+    
+    // Show notification function
+    function showNotification(message, type) {
+      const notification = document.getElementById('notification');
+      if (notification) {
+        notification.textContent = message;
+        notification.className = 'notification ' + type;
+        notification.style.display = 'block';
+        
+        // Hide notification after 3 seconds
+        setTimeout(() => {
+          notification.style.display = 'none';
+        }, 3000);
+      }
+    }
+    
+    // Check if user is already logged in
+    window.onload = function() {
+      loadContentFromBackend();
+      
+      const credentials = localStorage.getItem('adminCredentials');
+      if (credentials) {
+        // Test credentials
+        fetch('/api/content', {
+          method: 'GET',
+          headers: {
+            'Authorization': 'Basic ' + credentials
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          // If we get here, credentials are valid
+          document.getElementById('loginForm').style.display = 'none';
+          document.getElementById('adminContent').style.display = 'block';
+          loadContactMessages(); // Load contact messages when page loads
+        })
+        .catch(err => {
+          console.error('Authentication error:', err);
+          // Clear invalid credentials and show login form
+          localStorage.removeItem('adminCredentials');
+          document.getElementById('loginForm').style.display = 'block';
+        });
+      } else {
+        // Show login form
+        document.getElementById('loginForm').style.display = 'block';
+      }
+    };
+    
+    // Load contact messages
+    function loadContactMessages() {
+      fetch('/api/content')
+        .then(response => response.json())
+        .then(data => {
+          const messagesList = document.getElementById('contactMessagesList');
+          if (messagesList) {
+            // Clear existing content
+            messagesList.innerHTML = '<h3>Contact Form Messages</h3>';
+            
+            if (data.contactMessages && data.contactMessages.length > 0) {
+              // Filter out messages older than 15 days
+              const fifteenDaysAgo = new Date();
+              fifteenDaysAgo.setDate(fifteenDaysAgo.getDate() - 15);
+              
+              const recentMessages = data.contactMessages.filter(msg => {
+                const msgDate = new Date(msg.timestamp);
+                return msgDate >= fifteenDaysAgo;
+              });
+              
+              if (recentMessages.length > 0) {
+                // Add messages to container (most recent first)
+                recentMessages.reverse().forEach(msg => {
+                  const msgDate = new Date(msg.timestamp);
+                  const msgDiv = document.createElement('div');
+                  msgDiv.className = 'contact-message-item';
+                  msgDiv.innerHTML = `
+                    <h4>${msg.name} (${msg.email})</h4>
+                    <p><strong>Phone:</strong> ${msg.phone}</p>
+                    <p><small>Received on: ${msgDate.toLocaleDateString()} at ${msgDate.toLocaleTimeString()}</small></p>
+                    <p>${msg.message}</p>
+                    <button class="delete-message-btn" data-message-id="${msg.id}" style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem;">Delete</button>
+                    <hr>
+                  `;
+                  messagesList.appendChild(msgDiv);
+                  
+                  // Add event listener for delete button
+                  const deleteBtn = msgDiv.querySelector('.delete-message-btn');
+                  if (deleteBtn) {
+                    deleteBtn.addEventListener('click', function() {
+                      const messageId = this.getAttribute('data-message-id');
+                      deleteContactMessage(messageId);
+                    });
+                  }
+                });
+              } else {
+                messagesList.innerHTML += '<p>No recent messages.</p>';
+              }
+            } else {
+              messagesList.innerHTML += '<p>No messages yet.</p>';
+            }
+          }
+        })
+        .catch(err => {
+          console.error('Error loading contact messages:', err);
+          const messagesList = document.getElementById('contactMessagesList');
+          if (messagesList) {
+            messagesList.innerHTML = '<p>Error loading messages.</p>';
+          }
+        });
+    }
+    
+    // Download messages as Word file
+    function downloadMessagesAsWord() {
+      fetch('/api/content')
+        .then(response => response.json())
+        .then(data => {
+          if (data.contactMessages && data.contactMessages.length > 0) {
+            // Filter out messages older than 15 days
+            const fifteenDaysAgo = new Date();
+            fifteenDaysAgo.setDate(fifteenDaysAgo.getDate() - 15);
+            
+            const recentMessages = data.contactMessages.filter(msg => {
+              const msgDate = new Date(msg.timestamp);
+              return msgDate >= fifteenDaysAgo;
+            });
+            
+            if (recentMessages.length > 0) {
+              // Create Word document content
+              let wordContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                xmlns:w='urn:schemas-microsoft-com:office:word'
+                xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                  <meta charset='utf-8'>
+                  <title>Contact Form Messages</title>
+                </head>
+                <body>
+                  <h1>Contact Form Messages</h1>
+                  <h2>Generated on ${new Date().toLocaleDateString()}</h2>
+              `;
+              
+              // Add messages to document
+              recentMessages.reverse().forEach(msg => {
+                const msgDate = new Date(msg.timestamp);
+                wordContent += `
+                  <div>
+                    <h3>${msg.name} (${msg.email})</h3>
+                    <p><strong>Phone:</strong> ${msg.phone}</p>
+                    <p><strong>Received on:</strong> ${msgDate.toLocaleDateString()} at ${msgDate.toLocaleTimeString()}</p>
+                    <p><strong>Message:</strong></p>
+                    <p>${msg.message.replace(/\n/g, '<br>')}</p>
+                    <hr>
+                  </div>
+                `;
+              });
+              
+              wordContent += `
+                </body>
+                </html>
+              `;
+              
+              // Create download link
+              const blob = new Blob([wordContent], { type: 'application/msword' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `contact-messages-${new Date().toISOString().slice(0, 10)}.doc`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            } else {
+              alert('No recent messages to download.');
+            }
+          } else {
+            alert('No messages to download.');
+          }
+        })
+        .catch(err => {
+          console.error('Error downloading messages:', err);
+          alert('Error downloading messages.');
+        });
+    }
+  </script>
+</body>
+</html>
